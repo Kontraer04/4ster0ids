@@ -1,7 +1,8 @@
 import pygame
+from player import*
+
 from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
-
 from logger import log_state
 
 
@@ -18,6 +19,8 @@ def main():
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    New_Player= Player(SCREEN_WIDTH/2,SCREEN_HEIGHT / 2)
+
 #gameloop
     while True:
         log_state()
@@ -26,13 +29,16 @@ def main():
                 return
 
         screen.fill("black")
+        
+        New_Player.draw(screen)
+
         pygame.display.flip()  
 
         #FPS = 60
         #converts the delta time from milliseconds to seconds
         dt=clock.tick(60)/1000 
         #print (dt)
-
+        
 
 
 
