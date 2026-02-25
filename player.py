@@ -1,22 +1,20 @@
 import pygame
-
-from constants import*
+import constants
 from circleshape import*
 
 
 class Player(CircleShape):
     def __init__(self, x, y):
-        super().__init__(x, y, radius=PLAYER_RADIUS)
+        super().__init__(x, y, radius=constants.PLAYER_RADIUS)
         self.rotation=0
+        self.rot_speed=constants.PLAYER_TURN_SPEED
+        self.speed=constants.PLAYER_SPEED
 
     def draw(self, screen):
-        pygame.draw.polygon(screen,"white",self.triangle(),LINE_WIDTH)    
+        pygame.draw.polygon(screen,"white",self.triangle(),constants.LINE_WIDTH)       
 
-
-        
-
-    #def triangle provided by assignment
     def triangle(self):
+        #def triangle provided by assignment
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         right = pygame.Vector2(0, 1).rotate(self.rotation + 90) * self.radius / 1.5
         a = self.position + forward * self.radius
@@ -24,4 +22,33 @@ class Player(CircleShape):
         c = self.position - forward * self.radius + right
         return [a, b, c]
 
+    def rotate(self, dt):
+        #modify rotational posistion of player
+        self.rotation += self.rot_speed*dt
+    
+    def move(self,dt):
+        unit_vector =pygame.Vector2(0,1)
+    # a unit vector pointing straight down from (0, 0) to (0, 1)
+        rotated_vector = unit_vector.rotate(self.rotation)
+    # Rotate vector by player´s rotation to poit at same direction as player
+    # .rotate() returns a new vector — it doesn't modify the original.
+    # That's why it assigns the result to rotated_vector.
+        rotated_with_speed_vector = rotated_vector * self.speed * dt
+    # Multiply the vector by PLAYER_SPEED * dt so that the vector
+    # is the length the player should move during this frame.
+        self.position += rotated_with_speed_vector
+    # Add the vector to the player's position to move them.
 
+
+    def update(self, dt):
+        #input via controll for rotation of player
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_a]:
+            self.rotate(-dt)
+        if keys[pygame.K_d]:
+            self.rotate(dt)
+        if keys[pygame.K_w]:
+            self.move(dt)
+        if keys[pygame.K_s]:
+            self.move(-dt)

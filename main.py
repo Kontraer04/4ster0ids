@@ -7,18 +7,26 @@ from logger import log_state
 
 
 def main():
+    #startup
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
-    print(f"Screen width: 1280 \n"
-    "Screen height: 720")
+    print(f"Screen width: 1280 \n" "Screen height: 720")
 
     pygame.init()
 
-    #create an object of the "pygame.time.Clock" class
+    # create an object of the "pygame.time.Clock" class
     clock = pygame.time.Clock() 
     dt=0
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # groups for update (screen/position) and draw
+    updatable =pygame.sprite.Group()
+    # group that will hold all the objects that can be updated
+    drawable = pygame.sprite.Group()
+    # group that will hold all the objects that can be drawn
+    Player.containers = (updatable, drawable)
+    # Add the Player class to the updatable and drawable
+    # groups before the player object instance is created.
     New_Player= Player(SCREEN_WIDTH/2,SCREEN_HEIGHT / 2)
 
 #gameloop
@@ -30,7 +38,12 @@ def main():
 
         screen.fill("black")
         
-        New_Player.draw(screen)
+        #New_Player.draw(screen)
+        #New_Player.update(dt)
+
+        for thing in drawable:
+            thing.draw(screen)
+        updatable.update(dt)
 
         pygame.display.flip()  
 
