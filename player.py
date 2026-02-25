@@ -1,5 +1,6 @@
 import pygame
 import constants
+import shot
 from circleshape import*
 
 
@@ -52,3 +53,12 @@ class Player(CircleShape):
             self.move(dt)
         if keys[pygame.K_s]:
             self.move(-dt)
+        if keys[pygame.K_SPACE]:
+            self.shoot()
+
+
+    def shoot(self):
+        New_Bullet = shot.Shot(self.position.x, self.position.y)
+        orientation = pygame.Vector2(0,1)
+        orientation = orientation.rotate(self.rotation)
+        New_Bullet.velocity= orientation *(constants.PLAYER_SHOT_SPEED)
