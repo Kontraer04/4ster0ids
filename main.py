@@ -1,5 +1,7 @@
 import pygame
-from player import*
+import player
+import asteroid
+from asteroidfield import AsteroidField
 
 from constants import SCREEN_WIDTH
 from constants import SCREEN_HEIGHT
@@ -24,11 +26,19 @@ def main():
     # group that will hold all the objects that can be updated
     drawable = pygame.sprite.Group()
     # group that will hold all the objects that can be drawn
-    Player.containers = (updatable, drawable)
+    asteroids = pygame.sprite.Group()
+    # group that holds all asteroids
+    
+
+    player.Player.containers = (updatable, drawable)
+    asteroid.Asteroid.containers = (asteroids,updatable,drawable)
+    AsteroidField.containers = (updatable,)
     # Add the Player class to the updatable and drawable
     # groups before the player object instance is created.
-    New_Player= Player(SCREEN_WIDTH/2,SCREEN_HEIGHT / 2)
 
+
+    New_Player = player.Player(SCREEN_WIDTH/2,SCREEN_HEIGHT / 2)
+    New_AsteroidField = AsteroidField()
 #gameloop
     while True:
         log_state()
@@ -40,10 +50,10 @@ def main():
         
         #New_Player.draw(screen)
         #New_Player.update(dt)
+        updatable.update(dt)
 
         for thing in drawable:
             thing.draw(screen)
-        updatable.update(dt)
 
         pygame.display.flip()  
 
