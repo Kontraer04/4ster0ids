@@ -10,6 +10,7 @@ class Player(CircleShape):
         self.rotation=0
         self.rot_speed=constants.PLAYER_TURN_SPEED
         self.speed=constants.PLAYER_SPEED
+        self.shoot_cooldown= constants.PLAYER_SHOOT_COOLDOWN_SECONDS 
 
     def draw(self, screen):
         pygame.draw.polygon(screen,"white",self.triangle(),constants.LINE_WIDTH)       
@@ -55,10 +56,19 @@ class Player(CircleShape):
             self.move(-dt)
         if keys[pygame.K_SPACE]:
             self.shoot()
+        
+        self.shoot_cooldown -= dt
 
 
     def shoot(self):
-        New_Bullet = shot.Shot(self.position.x, self.position.y)
-        orientation = pygame.Vector2(0,1)
-        orientation = orientation.rotate(self.rotation)
-        New_Bullet.velocity= orientation *(constants.PLAYER_SHOT_SPEED)
+        if self.shoot_cooldown>0:
+            pass
+        else:
+            self.shoot_cooldown = constants.PLAYER_SHOOT_COOLDOWN_SECONDS
+
+            New_Bullet = shot.Shot(self.position.x, self.position.y)
+            orientation = pygame.Vector2(0,1)
+            orientation = orientation.rotate(self.rotation)
+            New_Bullet.velocity= orientation *(constants.PLAYER_SHOT_SPEED)
+
+    
